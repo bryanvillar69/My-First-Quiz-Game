@@ -1,0 +1,117 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+
+    <nav id="navBar">
+        <a href="" class="navBarText">Home</a>
+        <a href="" class="navBarText">Subject</a>
+        <a href="" class="navBarText">About us</a>
+    
+    
+    </nav>
+
+
+
+</head>
+<body>
+    <h1 id="title">Science Quiz Game</h1>
+<center>
+    <div id="container1">
+
+    <div>
+        <div id="questionNumber">QUESTION 8</div>
+        <div id="questions">How many moons does Jupiter have?
+        <div id="result" style="font-family: sans-serif; font-weight: bold; font-size: 4rem;"></div>
+        </div>
+    </div>       
+
+    <div>
+        <button id="buttonA" onclick = "checkAnswer('a')">66</button>
+        <button id="buttonB" onclick = "checkAnswer('b')">87</button>
+        <button id="buttonC" onclick = "checkAnswer('c')">92</button>
+        <button id="buttonD" onclick = "checkAnswer('d')">95</button>
+    </div>
+
+    <div id="containerTryAgain">
+        <button id="buttonTryAgain" onclick = "tryAgain()" style = "display:none";>TRY AGAIN</button>
+    </div>
+    
+       <div id="containerForNextandPrevious">
+       <a href="question1.html" id="previous" style = "display: none">⬅Previous question </a>
+       <a href="question2.html" id="next" style = "display:none">Next question ▶</a>
+
+        <div id="scoreDisplay">Score:
+        <span id="score"></span>
+        </div>
+        </div>
+     
+    </div>
+
+    <audio id="correctButtonSounds" src="soundeffect/correct_sound.mp3"></audio>
+
+    <audio id="wrongButtonSounds" src="soundeffect/wrong_sound.mp3"></audio>
+
+</center>
+
+    <script>
+        let score = parseInt(localStorage.getItem('score')) || 0;
+        document.getElementById('score').textContent = score;
+
+       setTimeout(() =>{
+               document.getElementById("next").style.display ="block";
+                }, 15000);
+
+        function checkAnswer(answer){
+            const correctAnswer = 'd';
+            const selectedButton = document.getElementById(`button${answer.toUpperCase()}`);
+
+            const buttons = document.querySelectorAll("button");
+
+            buttons.forEach(button => {
+                if(button !== document.getElementById("buttonTryAgain")){
+                    button.disabled = true;
+                }
+            })
+        
+            let result = document.getElementById("result");
+            let scoreNumber = document.getElementById("score");
+            
+            if(answer === correctAnswer){
+                result.textContent = "CORRECT!";
+                score++;
+                selectedButton.classList.add("greenBackground");
+                result.classList.add("greenText");
+
+                localStorage.setItem('score', score);
+                //scoreNumber.textContent = score;
+
+                const correctSound = document.getElementById("correctButtonSounds");
+                correctSound.play();
+
+                setTimeout(() =>{
+                    window.location.href = "question9.html";
+                }, 2300);
+                
+            }
+            else{
+                result.textContent = "INCORRECT!";
+                result.classList.add("redText"); 
+                selectedButton.classList.add("redBackground");
+                document.getElementById("buttonTryAgain").style.display ="block";
+                
+                const wrongSound = document.getElementById("wrongButtonSounds");
+                wrongSound.play();
+            
+            }
+            document.getElementById('score').textContent = score;
+        }
+        
+        function tryAgain(){
+            window.location.href = "question8.html"
+        }       
+    </script>
+</body>
+</html>

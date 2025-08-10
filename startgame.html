@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <link rel="stylesheet" href="startgamestyle.css">
+</head>
+<body>
+
+<center>
+<div id="container">
+<div id="title"> QUIZ GAME</div>
+
+<div id="introduction"> This test is designed to challenge your knowledge and critical thinking skills in a fun and engaging way. As you navigate through a series of thought-provoking questions, you’ll have the opportunity to explore various topics, from science to Philippine history. Each question will test your understanding and prompt you to think on your feet. So, get ready to put your knowledge to the test, earn points, and see how you stack up against the competition. Good luck, and may the best quizzer win </div>
+
+<button id="startGame">Start</button>
+<button id="howToPlay">Show Instruction</button>
+
+<div id="instruction" style="visibility: hidden;">Click on the correct answer to proceed to the next question.</div>
+
+
+</div>
+</center>
+
+    <script>
+
+        const startGame = document.getElementById("startGame");
+        const instruction = document.getElementById("instruction");
+
+        startGame.addEventListener("click", event => {
+        window.location.href = "question1.html"
+        localStorage.removeItem('score');
+        });
+
+        howToPlay.addEventListener("click", event =>{
+
+            if(instruction.style.visibility === "hidden"){
+            instruction.style.visibility = "visible";
+            howToPlay.textContent = "Hide Instruction";
+            }
+            else{
+                instruction.style.visibility === "visible"
+                instruction.style.visibility = "hidden";
+                howToPlay.textContent = "Show Instruction";
+            }
+
+        })
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

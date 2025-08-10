@@ -1,0 +1,54 @@
+body{
+    background-color: hsl(51, 100%, 50%);
+    background-size: 2040px 2040px;
+    color: rgb(0, 0, 0);
+}
+#container{
+    align-items: center;
+    margin: 150px 100px;
+    padding: 100px 100px;
+    border: 5px solid black;
+}
+#title{
+    font-size: 6rem;
+    font-family: impact;
+    margin-bottom: 40px;
+}
+#introduction{
+    font-size: 2rem;
+    font-family: calibri;
+    text-align: justify;
+    padding: 10px 60px;
+}
+#instruction{
+    display:flex;
+    flex-direction: column;
+    font-size: 3rem;
+    font-family: calibri;
+    font-weight: bold;
+    align-items: center;
+    text-align: center;
+    border: 2px;
+    background-color:  hsl(51, 100%, 40%);
+    color: white;
+    margin-top: 20px;
+}
+
+button{
+    font-size: 2rem;
+    font-family: arial;
+    background-color: hsl(0, 0%, 100%);
+    margin-top: 15px;
+    margin-right: 10px;
+    width: 300px;
+    height: 60px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+button:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+button:active{
+    background-color: hsl(0, 0%, 80%);
+}
